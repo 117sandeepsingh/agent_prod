@@ -1,0 +1,8 @@
+docker compose down
+docker compose up -d
+sleep 15
+curl -X POST http://localhost:8000/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"patient_id": "PT-DIAGNOSTIC", "clinical_notes": "Diagnostic test"}'
+sleep 15
+docker compose logs worker | tail -50
